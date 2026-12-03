@@ -40,6 +40,9 @@ jobs:
       - name: Install
         run: python -m pip install -r requirements.txt
 
+      - name: Save key numbers before refresh
+        run: cp reports/tables/key_numbers.json /tmp/key_numbers_before.json || echo '{}' > /tmp/key_numbers_before.json
+
       - name: Fetch and build
         id: pipeline
         env:
@@ -59,6 +62,39 @@ jobs:
           python -m pytest > /tmp/pytest.txt 2>&1
           echo "pytest=$?" >> "$GITHUB_OUTPUT"
           tail -n 20 /tmp/pytest.txt
+
+      - name: Compare headline numbers
+        run: |
+          python - <<'EOF' > /tmp/headline.md
+          import json
+          from pathlib import Path
+
+          before = json.loads(Path("/tmp/key_numbers_before.json").read_text(encoding="utf-8"))
+          path = Path("reports/tables/key_numbers.json")
+          after = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+          headline = {
+              "total_rate_latest_4q": "Rate today, latest four quarters (per 100 firms)",
+              "total_adverse_peak": "Adverse-scenario peak (per 100 firms)",
+              "total_adverse_peak_q": "Quarter of the adverse peak",
+          }
+          rows = ["| Number | Before | After | |", "|---|---|---|---|"]
+          changed = False
+          for key, label in headline.items():
+              old, new = before.get(key, "-"), after.get(key, "-")
+              flag = "**changed**" if old != new else ""
+              changed = changed or old != new
+              rows.append(f"| {label} | {old} | {new} | {flag} |")
+          others = sorted(k for k in set(before) | set(after) if k not in headline and before.get(k) != after.get(k))
+          print("\n".join(rows))
+          print()
+          if changed:
+              print("**Headline numbers changed:** update the CV, the profile page (davka99/davka99) and open applications after merging.")
+          else:
+              print("Headline numbers unchanged.")
+          print(f"\nOther key numbers that changed: {len(others)}" + (f" ({', '.join(others[:15])}{', ...' if len(others) > 15 else ''})" if others else ""))
+          EOF
+          cat /tmp/headline.md
+          { echo "## Headline numbers"; cat /tmp/headline.md; } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Commit snapshot to a new branch
         id: commit
@@ -80,6 +116,9 @@ jobs:
           {
             echo "## What"
             echo "Monthly data refresh: new raw snapshots, rebuilt panels, tables and monitoring log."
+            echo
+            echo "## Headline numbers (README, profile page, CV)"
+            cat /tmp/headline.md
             echo
             echo "## Checks run inside this workflow"
             echo "PRs opened with GITHUB_TOKEN do not trigger ci.yml, so the checks are run here."
