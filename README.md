@@ -5,7 +5,7 @@ the economy turns, and which industries should a bank lending to small firms wat
 project links official Swedish bankruptcy statistics to unemployment, GDP and the policy
 rate, and runs a baseline and an EBA-style adverse scenario through that model. Under the
 adverse scenario the 12-month bankruptcy rate for the modelled industries peaks at
-**0.98 per 100 firms** (2027Q4), against
+**0.97 per 100 firms** (2027Q4), against
 0.72 today. Full report: [Quarto report](https://davka99.github.io/se-bankruptcy-stress-scenarios/).
 
 **In plain words:** when unemployment rises, more small companies go bankrupt, and banks that lend to them lose money. This project measures how strongly Swedish bankruptcies have followed unemployment since 2009, then asks what would happen if the economy took a hit like the one in the European banking stress test. Bankruptcies would rise by about a third, most in restaurants and hotels, construction, trade and transport, so a bank should watch those industries first.
@@ -23,46 +23,46 @@ with SME lending put on its watchlist, reprice or limit?
 ## Key findings
 
 - **Adverse scenario:** the 12-month bankruptcy rate across the nine modelled industries
-  peaks at 0.98 per 100 firms in 2027Q4 (80 %
-  interval 0.88–1.09), up from
+  peaks at 0.97 per 100 firms in 2027Q4 (80 %
+  interval 0.88–1.07), up from
   0.72 in the latest four quarters (0.56 in 2019).
   In the baseline (Konjunkturinstitutet's forecast) it eases to 0.63.
-- **Construction** rises from 1.56 to 2.11 bankruptcies per 100
-  firms per year in 2027Q1–2027Q4 (80 % interval 1.83–2.41);
-  **hotels and restaurants** from 2.50 to 3.27
-  (2.81–3.79).
+- **Construction** rises from 1.56 to 2.09 bankruptcies per 100
+  firms per year in 2027Q1–2027Q4 (80 % interval 1.82–2.40);
+  **hotels and restaurants** from 2.50 to 3.25
+  (2.81–3.75).
 - **Unemployment is the driver that matters:** a 1 percentage-point rise in unemployment
   over a year is associated with a +9.9 % change in expected bankruptcies (95 % CI +5.9 to +14.0 %).
   The model uses one common slope, so the *percentage* effect is the same in every
   industry; in *percentage points* it is largest in hotels and restaurants
   (+0.25 pp) and construction (+0.15 pp). GDP growth (wrong
-  sign, +0.5 % per percentage point) and the policy rate (+0.9 %, not
+  sign, +0.5 % per percentage point) and the policy rate (+0.8 %, not
   significant) added nothing in round 1 and were dropped in round 2.
 - **Honest validation:** in the untouched test period (2023–2026) the first model did
-  **not** beat a seasonal-naive forecast one year ahead (MAE 0.171 vs
-  0.100 pp of the annual rate) and its 80 % intervals covered only
-  38 %. A second, pre-registered round ([below](#round-2-a-better-model-after-the-weak-test))
+  **not** beat a seasonal-naive forecast one year ahead (MAE 0.163 vs
+  0.096 pp of the annual rate) and its 80 % intervals covered only
+  42 %. A second, pre-registered round ([below](#round-2-a-better-model-after-the-weak-test))
   dropped GDP and the policy rate and added industry persistence: error
-  0.125 in the same (now already seen) test period, a third lower, but still
+  0.119 in the same (now already seen) test period, a third lower, but still
   not better than seasonal naive. Its scenarios are used here (the unemployment-only model with a fading industry correction); the
   round-1 model gives almost the same headline (0.95 instead of
-  0.98 per 100 firms).
+  0.97 per 100 firms).
 
 ## Recommendation
 
 1. **Watchlist:** put hotels and restaurants, construction, wholesale and retail trade, transport and storage on the watchlist. They are the
    4 industries whose *additional* bankruptcy rate under stress (adverse minus
    baseline) is at least 1.25 × the average of 0.32 pp (the rule set in round 2): hotels and
-   restaurants +1.07 pp, construction +0.70, trade +0.69,
+   restaurants +1.07 pp, construction +0.69, trade +0.68,
    transport +0.67. The original pre-registered rule (rate ≥ 1.25 × the industry's
    own historical mean) flags 9 of 9 and cannot separate them, because with a
    common slope every industry rises by about the same percentage. By *number* of extra
    bankruptcies, Finance, real estate and business services is largest (24 % of the total): many
    firms, low rate, so it matters for volume but not for pricing.
 2. **PD overlay:** apply a probability-weighted (70 % baseline / 30 % adverse) overlay of
-   about +24 % to construction, +32 % to hotels and restaurants and
-   +22 % to trade on top of through-the-cycle PDs (first scenario year; the
-   adverse-only overlay is +33 to +71 %). The overlay depends only on
+   about +23 % to construction, +32 % to hotels and restaurants and
+   +21 % to trade on top of through-the-cycle PDs (first scenario year; the
+   adverse-only overlay is +32 to +68 %). The overlay depends only on
    real data; the ECL amounts in this repository come from a **synthetic** portfolio.
 3. **Re-assessment trigger:** review pricing and limits for the priority industries when
    SCB's seasonally adjusted unemployment rate is 1 pp or more above its level a year
@@ -110,11 +110,11 @@ flowchart LR
 | Enterprises by industry (denominator) | [SCB FDB, TAB5166](https://www.statistikdatabasen.scb.se/pxweb/en/ssd/) (PxWebApi v2) | November stock, SNI 2007 |
 | Unemployment 15–74, GDP | SCB AKU `TAB6387`, national accounts `TAB4553` (PxWebApi v2) | Seasonally adjusted |
 | Policy rate | [Riksbank SWEA API](https://api.riksbank.se/swea/v1/Series) | Daily, averaged per quarter |
-| Baseline scenario | [Konjunkturinstitutet forecast database](https://www.konj.se/) | Vintage 20260930, retrieved 2026-11-23 |
+| Baseline scenario | [Konjunkturinstitutet forecast database](https://www.konj.se/) | Vintage 20260930, retrieved 2026-12-20 |
 | Adverse shock | [EBA 2025 EU-wide stress test](https://www.eba.europa.eu/eu-wide-stress-test-2025) | EBA 2025 EU-wide stress test, macro-financial scenario, corrigendum 2025-02-26 |
 
 Bankruptcy, firm, macro and scenario data are **real** and were retrieved on
-2026-11-23; raw snapshots with checksums are committed in `data/raw/`. The SME loan
+2026-12-20; raw snapshots with checksums are committed in `data/raw/`. The SME loan
 portfolio used for ECL is **synthetic** (`reports/tables/synthetic_*.csv`). Details:
 `docs/data_sources.md`, `docs/data_dictionary.md`.
 
@@ -167,11 +167,11 @@ reports/           figures, tables, decision memo, Quarto report
 
 | Metric (h = 4 quarters, firm-weighted MAE, pp of annual rate) | Selection period (targets to 2022Q4) | Test period (2023Q1–) |
 |---|---|---|
-| Satellite model `A_k0` | 0.082 | 0.171 |
-| Seasonal naive | 0.073 | 0.100 |
-| ETS | 0.075 | 0.108 |
-| NB2 without macro | 0.082 | 0.182 |
-| Coverage of 80 % intervals (satellite) | 57 % | 38 % |
+| Satellite model `A_k0` | 0.082 | 0.163 |
+| Seasonal naive | 0.073 | 0.096 |
+| ETS | 0.075 | 0.103 |
+| NB2 without macro | 0.082 | 0.174 |
+| Coverage of 80 % intervals (satellite) | 57 % | 42 % |
 
 The backtest is **conditional**: it uses the actual macro outcomes over the forecast
 horizon, so it measures the macro-to-bankruptcy link, not the ability to forecast the
@@ -191,12 +191,12 @@ selection period only, and an adoption rule (at least 5 % better than round 1).
 
 | h = 4, firm-weighted MAE (pp) | Selection period | Test period (already seen) | 80 % coverage, test |
 |---|---|---|---|
-| Round 1 `A_k0` (three macro drivers) | 0.082 | 0.171 | 39 % |
-| `U0` (unemployment only) | 0.079 | 0.153 | 47 % |
-| `U0_P4` (+ policy rate, lag 4) | 0.079 | 0.162 | 43 % |
-| **`U0+IC085` (selected)** | **0.075** | **0.125** | 62 % |
-| `U0+IC1` (no fading) | 0.075 | 0.108 | 65 % |
-| Seasonal naive | 0.073 | 0.100 | – |
+| Round 1 `A_k0` (three macro drivers) | 0.082 | 0.163 | 42 % |
+| `U0` (unemployment only) | 0.079 | 0.146 | 48 % |
+| `U0_P4` (+ policy rate, lag 4) | 0.079 | 0.155 | 46 % |
+| **`U0+IC085` (selected)** | **0.075** | **0.119** | 64 % |
+| `U0+IC1` (no fading) | 0.075 | 0.104 | 67 % |
+| Seasonal naive | 0.073 | 0.096 | – |
 
 Coverage is re-simulated in round 2, so it can differ by about one point from the
 round-1 table above.
@@ -205,8 +205,8 @@ round-1 table above.
   so A10's adoption rule switches the scenarios to it. Unemployment effect:
   +9.9 % per percentage point (95 % CI +5.9 to +14.0 %).
 - In the test period it cuts the round-1 error by about a third but **still does not beat
-  seasonal naive** at four quarters. One quarter ahead it does: 0.074 vs
-  0.100 pp (round 1: 0.137), because the correction uses the
+  seasonal naive** at four quarters. One quarter ahead it does: 0.071 vs
+  0.096 pp (round 1: 0.130), because the correction uses the
   latest quarters. The variant without fading (`U0+IC1`) does better in the test period,
   but it tied in the selection period and lost the pre-registered tie-break; switching to
   it now would be choosing on the test.
@@ -216,7 +216,7 @@ round-1 table above.
 - **What it means:** a one-year-ahead forecast of the bankruptcy rate is hard to beat with
   "same quarter last year" when rates move slowly. The model's job here is to translate a
   macro scenario into rates, which the naive forecast cannot do, and the scenario headline
-  barely moves between rounds (0.95 vs 0.98 per 100 firms).
+  barely moves between rounds (0.95 vs 0.97 per 100 firms).
 
 ## Limitations
 
