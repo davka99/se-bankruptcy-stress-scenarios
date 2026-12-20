@@ -2,7 +2,7 @@
   "macro_form": "U0",
   "winner": "U0+IC085",
   "adopted_for_scenarios": true,
-  "improvement_vs_A_k0_selection_h4": 0.0884,
+  "improvement_vs_A_k0_selection_h4": 0.0886,
   "scenario_spec": {
     "name": "U0+IC085",
     "lag": 0,
@@ -32,11 +32,11 @@
   "coefficients_winner": [
     {
       "term": "d_unemp",
-      "coef": 0.09418445783592087,
-      "se": 0.018800588383388432,
+      "coef": 0.094184457835921,
+      "se": 0.018800588383300496,
       "irr": 1.0987624025607639,
-      "irr_lo": 1.0590115591508584,
-      "irr_hi": 1.1400053255784364
+      "irr_lo": 1.059011559151041,
+      "irr_hi": 1.14000532557824
     }
   ]
 }
